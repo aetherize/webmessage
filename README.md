@@ -9,7 +9,8 @@ Fonctionnalités basiques :
 - Boîte de réception ✅
 
 Fonctionnalités avancées :
+- Responsive ⚠️ (peu optimal mais utilisable)
 - Boîte d'émission ❌
 - Archivage des messages ❌
 - Aide à la saisie du login ✅
-- Polling des messages (30s) ✅
+- Polling des messages toutes les 30s ✅

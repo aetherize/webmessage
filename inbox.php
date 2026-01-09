@@ -9,7 +9,7 @@ if (!isset($_SESSION['user_id'])) { header("Location: index.php"); exit; }
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Boîte de réception</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 <body>
@@ -82,39 +82,6 @@ if (!isset($_SESSION['user_id'])) { header("Location: index.php"); exit; }
       </div>
     </div>
 
-    <script>
-    $(document).ready(function() {
-        function loadMessages() {
-            $.ajax({
-                url: 'api_get_messages.php',
-                method: 'GET',
-                success: function(data) {
-                    $('#message-list-container').html(data);
-                }
-            });
-        }
-
-        loadMessages();
-        setInterval(loadMessages, 30000);
-
-        $(document).on('click', '.message-row', function() {
-            var sender = $(this).data('sender');
-            var topic = $(this).data('topic');
-            var content = $(this).data('content');
-            var date = $(this).data('date');
-
-            $('#modal-sender').text(sender);
-            $('#modal-topic').text(topic);
-            $('#modal-content').html(content);
-            $('#modal-date').text(date);
-
-            $('#message-modal').addClass('is-active');
-        });
-
-        $('.modal-background, .delete').click(function() {
-            $('#message-modal').removeClass('is-active');
-        });
-    });
-    </script>
+    <script src="js/inbox.js"></script>
 </body>
 </html>
